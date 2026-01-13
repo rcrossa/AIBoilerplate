@@ -6,105 +6,145 @@
 
 ## 🏗️ Tech Stack
 
-> ⚠️ **IMPORTANT**: The following tech stack is just an example. **You must delete these examples and replace them with your actual tech stack before continuing.**
+### Project Overview
+**autocompletecv** is an AI-powered browser assistant (similar to Comet by Perplexity) that can navigate web pages, intelligently autocomplete forms, extract data, and interact with the user.
 
 ### Frontend
 - **Framework**: React 18+ with TypeScript
 - **Styling**: Tailwind CSS
-- **State Management**: Zustand or React Query
+- **State Management**: Zustand
 - **Build Tool**: Vite
+- **UI Components**: Shadcn UI or custom components
 
 ### Backend
-- **Runtime**: Node.js 20+ LTS
-- **Framework**: Express.js or Fastify
-- **Database**: PostgreSQL with Prisma ORM
-- **Cache**: Redis
+- **Language**: Python 3.11+
+- **Framework**: FastAPI
+- **AI Framework**: LangChain (for agent orchestration)
+- **Browser Automation**: Playwright (Python)
+- **Database**: PostgreSQL with SQLAlchemy
+- **Cache**: Redis (for session management)
+- **LLM**: OpenAI GPT-4 or compatible models
 
 ### Infrastructure
-- **Cloud**: AWS
-- **Container**: Docker
-- **CI/CD**: GitHub Actions
-- **Monitoring**: DataDog or CloudWatch
+- **Container**: Docker + Docker Compose
+- **Development**: Hot reload for both frontend and backend
+- **API Documentation**: FastAPI auto-generated (Swagger/ReDoc)
 
 ---
 
 ## 📏 Coding Standards
 
-> ⚠️ **IMPORTANT**: The following coding standards are just examples. **You must delete these examples and replace them with your actual coding standards before continuing.**
+### Backend (Python)
 
-### General Rules
+1. **PEP 8 Compliance** — All Python code follows PEP 8
+2. **Type Hints** — All functions must have type hints
+3. **Async/Await** — Use async functions for I/O operations
+4. **Pydantic Models** — Use Pydantic for data validation
+5. **No bare `except`** — Always specify exception types
 
-1. **TypeScript Everywhere** — No plain JavaScript in production code
-2. **Strict Mode** — `"strict": true` in all tsconfig files
-3. **ESLint + Prettier** — Code must pass linting before commit
-4. **No `any`** — Use proper types or `unknown` if truly dynamic
+### Frontend (TypeScript)
+
+1. **TypeScript Strict Mode** — `"strict": true` in tsconfig
+2. **No `any`** — Use proper types or `unknown`
+3. **Functional Components** — Use hooks, no class components
+4. **ESLint + Prettier** — Code must pass linting
 
 ### Naming Conventions
 
-| Type | Convention | Example |
-|------|------------|---------|
-| Files (Components) | PascalCase | `UserProfile.tsx` |
-| Files (Utils) | camelCase | `formatDate.ts` |
-| Variables | camelCase | `userName` |
-| Constants | SCREAMING_SNAKE | `MAX_RETRY_COUNT` |
-| Types/Interfaces | PascalCase | `UserProfile` |
-| CSS Classes | kebab-case | `user-profile-card` |
+| Context | Type | Convention | Example |
+|---------|------|------------|---------|
+| Python | Files | snake_case | `browser_agent.py` |
+| Python | Classes | PascalCase | `BrowserAgent` |
+| Python | Functions | snake_case | `extract_form_data()` |
+| Python | Constants | SCREAMING_SNAKE | `MAX_RETRIES` |
+| React | Components | PascalCase | `ChatInterface.tsx` |
+| React | Hooks | camelCase + use prefix | `useBrowserSession` |
+| React | Utils | camelCase | `formatMessage.ts` |
 
-### File Structure
+### Project Structure
 
 ```
-src/
-├── components/     # React components
-├── hooks/          # Custom React hooks
-├── utils/          # Pure utility functions
-├── services/       # API calls and external services
-├── types/          # TypeScript type definitions
-├── constants/      # Application constants
-└── __tests__/      # Test files
+autocompletecv/
+├── backend/
+│   ├── app/
+│   │   ├── agents/          # LangChain agents
+│   │   ├── browser/         # Playwright automation
+│   │   ├── models/          # SQLAlchemy models
+│   │   ├── schemas/         # Pydantic schemas
+│   │   ├── api/             # FastAPI routes
+│   │   ├── core/            # Config, dependencies
+│   │   └── main.py          # FastAPI app
+│   ├── tests/
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── components/      # React components
+│   │   ├── hooks/           # Custom hooks
+│   │   ├── services/        # API clients
+│   │   ├── types/           # TypeScript types
+│   │   └── App.tsx
+│   └── package.json
+└── docker-compose.yml
 ```
 
 ---
 
 ## 🚫 Forbidden Patterns
 
-1. **No `console.log` in production** — Use proper logging library
-2. **No hardcoded secrets** — Use environment variables
-3. **No `// @ts-ignore`** — Fix the type issue properly
-4. **No inline styles** — Use Tailwind or CSS modules
-5. **No `var`** — Use `const` or `let`
-6. **No nested callbacks** — Use async/await
-7. **No magic numbers** — Use named constants
+### Backend
+1. **No synchronous blocking calls** — Use async for I/O
+2. **No hardcoded API keys** — Use environment variables
+3. **No `print()` debugging** — Use proper logging (loguru)
+4. **No SQL string concatenation** — Use SQLAlchemy or parameterized queries
+
+### Frontend
+1. **No `console.log` in production** — Remove before commit
+2. **No inline styles** — Use Tailwind classes
+3. **No `// @ts-ignore`** — Fix type issues properly
+4. **No sensitive data in localStorage** — Use secure session storage
 
 ---
 
 ## ✅ Required Patterns
 
-1. **Error Boundaries** — Wrap components that can fail
-2. **Loading States** — Always show loading indicators
-3. **Error States** — Always handle and display errors gracefully
-4. **Input Validation** — Validate all user inputs
-5. **Accessibility** — Use semantic HTML and ARIA labels
-6. **Responsive Design** — Mobile-first approach
+### AI Agent Patterns
+1. **Structured Output** — Use Pydantic models for LLM responses
+2. **Error Recovery** — Agents must handle failures gracefully
+3. **User Confirmation** — Ask before executing destructive actions
+4. **Session Persistence** — Save browser state for resumption
+
+### Browser Automation
+1. **Headless by Default** — Use headed mode only for debugging
+2. **Wait for Elements** — Always wait for elements before interaction
+3. **Screenshot on Error** — Capture screenshots when automation fails
+4. **Rate Limiting** — Respect website rate limits
+
+### API Design
+1. **RESTful Conventions** — Follow REST principles
+2. **Versioned APIs** — `/api/v1/` prefix
+3. **Pagination** — Limit large responses
+4. **Error Responses** — Consistent error format
 
 ---
 
 ## 🔒 Security Rules
 
-1. **Sanitize all inputs** — Prevent XSS and SQL injection
-2. **Use parameterized queries** — Never concatenate SQL strings
-3. **HTTPS only** — No HTTP in production
-4. **JWT expiration** — Tokens expire in 24 hours max
-5. **Rate limiting** — Implement on all public APIs
-6. **CORS configuration** — Whitelist allowed origins only
+1. **Sanitize all inputs** — Validate and sanitize user inputs
+2. **Secure browser context** — Isolate browser sessions per user
+3. **API key rotation** — Support key rotation without downtime
+4. **CORS configuration** — Whitelist frontend origin only
+5. **No credential logging** — Never log API keys or passwords
+6. **Content Security Policy** — Implement CSP headers
 
 ---
 
 ## 📝 Documentation Requirements
 
-1. **JSDoc for public functions** — Describe params and return types
-2. **README per major feature** — Explain purpose and usage
-3. **API documentation** — OpenAPI/Swagger spec for all endpoints
-4. **Changelog** — Keep CHANGELOG.md updated
+1. **Docstrings** — All Python functions must have docstrings
+2. **API Documentation** — FastAPI auto-docs for all endpoints
+3. **Agent Prompts** — Document all LangChain agent prompts
+4. **Setup Guide** — Clear README with setup instructions
+5. **Feature PRDs** — Use `.specify/features/` for new features
 
 ---
 
@@ -112,9 +152,20 @@ src/
 
 | Type | Coverage Target | Tool |
 |------|-----------------|------|
-| Unit Tests | 80% | Jest |
-| Integration Tests | Critical paths | Supertest |
+| Backend Unit Tests | 70%+ | pytest |
+| Frontend Unit Tests | 60%+ | Vitest |
+| Integration Tests | Critical paths | pytest + Playwright |
 | E2E Tests | Happy paths | Playwright |
+
+---
+
+## 🤖 AI Agent Guidelines
+
+1. **Clear Instructions** — Agent prompts must be explicit and detailed
+2. **Tool Descriptions** — All LangChain tools must have clear descriptions
+3. **Fallback Behavior** — Define what to do when LLM fails
+4. **Cost Monitoring** — Track token usage and costs
+5. **Model Selection** — Use GPT-4 for reasoning, GPT-3.5 for simple tasks
 
 ---
 
